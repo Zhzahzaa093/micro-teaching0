@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر التدريس المصغر الحي | إعداد وتطوير: زياد هزاع</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDeep: '#0f172a',
+                        navyStage: '#162033',
+                        emeraldTeal: '#0d9488',
+                        emeraldBright: '#10b981',
+                        amberGold: '#f59e0b',
+                        alabaster: '#f8fafc',
+                        slateInk: '#1e293b',
+                        coralAlert: '#e11d48'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        display: ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 85% 10%, rgba(13, 148, 136, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+        }
+
+        .studio-glass {
+            background: rgba(22, 32, 51, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(248, 250, 252, 0.1);
+        }
+
+        .study-card {
+            background-color: #f8fafc;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            border-color: #f59e0b;
+            color: #ffffff;
+            box-shadow: 0 8px 22px -6px rgba(13, 148, 136, 0.65);
+        }
+
+        /* Student Avatar Micro-Animations */
+        @keyframes floatEngaged {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-14deg); }
+        }
+        @keyframes whisperJitter {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+        .anim-engaged { animation: floatEngaged 2.5s ease-in-out infinite; }
+        .anim-hand { transform-origin: bottom center; animation: waveHand 1.1s ease-in-out infinite; }
+        .anim-whisper { animation: whisperJitter 0.85s ease-in-out infinite; }
+
+        .pyramid-tier {
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pyramid-tier:hover {
+            transform: translateX(-5px);
+        }
+        .pyramid-tier.selected {
+            border-color: #f59e0b;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(13, 148, 136, 0.38));
+            transform: translateX(-7px);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.32s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Banner Header (Explicitly position: relative so it scrolls naturally out of view) -->
+    <header class="relative w-full studio-glass border-b border-white/10 px-4 sm:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <!-- Custom SVG Studio Emblem -->
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldTeal to-navyDeep border border-amberGold/60 flex items-center justify-center shadow-lg shrink-0">
+                    <svg class="w-6 h-6 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="13" rx="2.5"></rect>
+                        <path d="M8 21h8"></path>
+                        <path d="M12 16v5"></path>
+                        <path d="M7 9.5l3 3 7-6.5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold text-alabaster tracking-wide">مختبر التدريس المصغر الحي</h1>
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amberGold/20 text-amberGold border border-amberGold/40">منصة محاكاة تفاعلية</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5">التطبيق العملي لمهارات التنفيذ التدريسي وصياغة الأهداف السلوكية</p>
+                </div>
+            </div>
+
+            <!-- Developer Credit Pill -->
+            <div class="px-4 py-2 rounded-xl bg-navyDeep/95 border border-amberGold/40 flex items-center gap-2.5 text-xs sm:text-sm shadow-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldBright animate-pulse"></span>
+                <span class="text-slate-300 font-semibold">إعداد وتطوير:</span>
+                <strong class="text-amberGold font-black">زياد هزاع</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Navigation Sidebar / Module Switcher (3 Columns on Desktop, Full Width Grid on Mobile) -->
+        <aside class="lg:col-span-3 studio-glass rounded-2xl p-3.5 space-y-2.5">
+            <div class="px-2 py-1.5 border-b border-white/10 flex items-center justify-between">
+                <span class="text-xs font-extrabold text-amberGold tracking-wide">وحدات المختبر العملي</span>
+                <span class="text-[11px] text-slate-400">4 محاور</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+                <button onclick="switchMode('simulator')" id="nav-simulator" class="tab-btn active w-full text-right p-3 rounded-xl border border-white/10 transition-all flex items-start gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sm">1. مسرح المحاكاة الصفية</div>
+                        <div class="text-[11px] text-slate-200/80 mt-0.5">7 مواقف حية للمهارات الأساسية</div>
+                    </div>
+                </button>
+
+                <button onclick="switchMode('objectives')" id="nav-objectives" class="tab-btn w-full text-right p-3 rounded-xl border border-white/10 transition-all flex items-start gap-3 group hover:bg-white/5">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sm">2. مختبر صياغة الأهداف</div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">المعادلة والهرم المعرفي والمهاري والوجداني</div>
+                    </div>
+                </button>
+
+                <button onclick="switchMode('matrix')" id="nav-matrix" class="tab-btn w-full text-right p-3 rounded-xl border border-white/10 transition-all flex items-start gap-3 group hover:bg-white/5">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sm">3. رادار الدافعية والمصفوفة</div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">فرز السلوكيات وملخص المقارنات</div>
+                    </div>
+                </button>
+
+                <button onclick="switchMode('exam')" id="nav-exam" class="tab-btn w-full text-right p-3 rounded-xl border border-white/10 transition-all flex items-start gap-3 group hover:bg-white/5">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sm">4. تحدي الامتحان التطبيقي</div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">12 سؤالاً يقيس الفهم العميق</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Live Simulation Progress -->
+            <div class="p-3 rounded-xl bg-navyDeep/90 border border-white/10">
+                <div class="flex justify-between items-center text-xs mb-1.5">
+                    <span class="text-slate-300 font-bold">إنجاز المحاكاة الصفية</span>
+                    <span id="sidebar-progress-text" class="text-amberGold font-extrabold">0 / 7</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="sidebar-progress-bar" class="h-full bg-gradient-to-l from-amberGold to-emeraldBright transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Interactive Workspace (9 Columns on Desktop) -->
+        <main class="lg:col-span-9 space-y-5">
+
+            <!-- ========================================================= -->
+            <!-- MODULE 1: LIVE CLASSROOM SIMULATOR (7 SKILLS)             -->
+            <!-- ========================================================= -->
+            <section id="mode-simulator" class="space-y-5 fade-in">
+                
+                <!-- Classroom Stage & Live Telemetry -->
+                <div class="studio-glass rounded-2xl p-4 sm:p-6 border border-white/10">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <span id="sim-skill-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emeraldTeal/25 text-emeraldBright border border-emeraldTeal/50">المهارة 1 من 7</span>
+                            <h2 id="sim-skill-title" class="font-display text-xl sm:text-2xl font-extrabold text-alabaster mt-1.5">مهارة التهيئة الذهنية</h2>
+                        </div>
+
+                        <!-- 3 Animated Telemetry Gauges -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full sm:w-auto">
+                            <div class="bg-navyDeep/95 border border-white/10 rounded-xl px-3 py-2 text-center">
+                                <div class="text-[11px] text-slate-400 font-bold">الانتباه</div>
+                                <div id="gauge-attention" class="text-base sm:text-lg font-black text-amberGold">35%</div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
+                                    <div id="bar-attention" class="h-full bg-amberGold transition-all duration-500" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-navyDeep/95 border border-white/10 rounded-xl px-3 py-2 text-center">
+                                <div class="text-[11px] text-slate-400 font-bold">الدافعية</div>
+                                <div id="gauge-motivation" class="text-base sm:text-lg font-black text-emeraldBright">30%</div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
+                                    <div id="bar-motivation" class="h-full bg-emeraldBright transition-all duration-500" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-navyDeep/95 border border-white/10 rounded-xl px-3 py-2 text-center">
+                                <div class="text-[11px] text-slate-400 font-bold">الانضباط الصفي</div>
+                                <div id="gauge-harmony" class="text-base sm:text-lg font-black text-sky-400">55%</div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
+                                    <div id="bar-harmony" class="h-full bg-sky-400 transition-all duration-500" style="width: 55%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Classroom Visual Stage -->
+                    <div class="mt-4 rounded-2xl bg-gradient-to-b from-[#131d2f] to-[#0b111e] border border-white/10 p-4">
+                        <!-- Smart Chalkboard -->
+                        <div class="max-w-2xl mx-auto mb-5 rounded-xl bg-[#132a27] border-2 border-[#2c5e57] p-3.5 shadow-inner">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200/85 mb-1.5">
+                                <span class="font-bold">سبورة العرض والموقف التدريسي</span>
+                                <span id="board-aid-indicator" class="px-2.5 py-0.5 rounded bg-black/35 text-amberGold font-bold">لا توجد وسيلة معروضة</span>
+                            </div>
+                            <p id="board-situation-text" class="text-sm sm:text-base text-alabaster leading-relaxed font-semibold"></p>
+                        </div>
+
+                        <!-- 6 Expressive Students Grid -->
+                        <div id="classroom-students-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3"></div>
+                    </div>
+
+                    <!-- Quick Jump Pills -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <span class="text-xs text-slate-400 font-bold">اختر المهارة:</span>
+                        <div id="scenario-dots" class="flex flex-wrap items-center gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- High-Contrast Alabaster Decision & Debrief Card -->
+                <div id="sim-decision-card" class="study-card rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black px-3 py-1 rounded-lg bg-navyDeep text-amberGold">قرارك التدريسي الآن</span>
+                        <span id="sim-context-tag" class="text-xs font-extrabold text-emeraldTeal">اختر الإجراء التربوي الأدق</span>
+                    </div>
+
+                    <h3 id="sim-prompt-question" class="text-lg sm:text-xl font-extrabold text-slateInk mb-4 leading-snug"></h3>
+
+                    <div id="sim-choices-list" class="space-y-3"></div>
+
+                    <!-- Pedagogical Debrief Drawer -->
+                    <div id="sim-debrief-box" class="hidden mt-5 rounded-xl p-4 sm:p-5 border-2 transition-all">
+                        <div class="flex items-start gap-3">
+                            <div id="debrief-icon" class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-black text-white mt-0.5"></div>
+                            <div class="flex-1">
+                                <h4 id="debrief-title" class="font-extrabold text-base mb-1"></h4>
+                                <p id="debrief-explanation" class="text-sm leading-relaxed text-slate-800"></p>
+                                <div id="debrief-rule-pill" class="mt-3 p-3 rounded-lg bg-white border border-slate-300 text-xs font-extrabold text-navyDeep leading-relaxed"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button onclick="nextScenario()" id="sim-next-btn" class="px-5 py-3 rounded-xl bg-navyDeep text-amberGold font-extrabold text-sm hover:bg-slate-800 transition flex items-center gap-2 shadow-md">
+                                <span>الانتقال للمهارة التالية</span>
+                                <svg class="w-4 h-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Comprehensive Evaluation Report -->
+                <div id="sim-summary-report" class="hidden study-card rounded-2xl p-6 sm:p-8 border-2 border-amberGold">
+                    <div class="text-center border-b border-slate-300 pb-5 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-emeraldTeal text-white text-xs font-extrabold">تقرير اجتياز المحاكاة العملية</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-black text-navyDeep mt-2">بطاقة تقييم الأداء التدريسي الشامل</h2>
+                        <p class="text-sm text-slate-600 mt-1">إعداد وتطوير: <strong class="text-navyDeep">زياد هزاع</strong></p>
+                    </div>
+                    <div id="report-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"></div>
+                    <div id="report-verdict" class="p-4 rounded-xl bg-emeraldTeal/10 border border-emeraldTeal text-slateInk text-sm leading-relaxed mb-6"></div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="resetSimulator()" class="px-5 py-3 rounded-xl bg-navyDeep text-alabaster font-extrabold text-sm hover:bg-slate-800 transition">إعادة المحاكاة من البداية</button>
+                        <button onclick="switchMode('objectives')" class="px-5 py-3 rounded-xl bg-emeraldTeal text-white font-extrabold text-sm hover:opacity-95 transition">الانتقال إلى مختبر صياغة الأهداف</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- MODULE 2: BEHAVIORAL OBJECTIVES LAB & 3-DOMAIN PYRAMID    -->
+            <!-- ========================================================= -->
+            <section id="mode-objectives" class="hidden space-y-5 fade-in">
+                
+                <!-- 1. 5-Part Objective Constructor & Diagnostic Validator -->
+                <div class="study-card rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded bg-emeraldTeal/15 text-emeraldTeal">الأداة الأولى: مشيّد ومشخّص الأهداف السلوكية</span>
+                            <h2 class="font-display text-xl sm:text-2xl font-black text-navyDeep mt-1">المعادلة القياسية لصياغة الهدف التعليمي</h2>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-500">5 أركان إلزامية بالترتيب</span>
+                    </div>
+
+                    <!-- 5-Slot Equation Visual Dock -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 my-4">
+                        <div class="p-3 rounded-xl bg-navyDeep text-center border-b-4 border-amberGold">
+                            <div class="text-[11px] text-amberGold font-bold">1. أداة مصدرية</div>
+                            <div class="text-base font-black text-white mt-1">أن</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navyDeep text-center border-b-4 border-emeraldBright">
+                            <div class="text-[11px] text-emerald-300 font-bold">2. فعل مضارع يُقاس</div>
+                            <div id="slot-verb" class="text-sm sm:text-base font-black text-white mt-1">يعدد</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navyDeep text-center border-b-4 border-amberGold">
+                            <div class="text-[11px] text-amberGold font-bold">3. المتعلم</div>
+                            <div id="slot-subject" class="text-sm sm:text-base font-black text-white mt-1">الطالب</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navyDeep text-center border-b-4 border-emeraldBright">
+                            <div class="text-[11px] text-emerald-300 font-bold">4. الأداء المطلوب</div>
+                            <div id="slot-content" class="text-xs sm:text-sm font-bold text-white mt-1">معايير اختيار الوسيلة</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-navyDeep text-center border-b-4 border-amberGold">
+                            <div class="text-[11px] text-amberGold font-bold">5. مستوى الأداء</div>
+                            <div id="slot-standard" class="text-xs sm:text-sm font-bold text-white mt-1">دون أخطاء</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Assembly Controls -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-200/75 p-4 rounded-xl border border-slate-300">
+                        <div>
+                            <label class="block text-xs font-extrabold text-navyDeep mb-1">2. اختر الفعل المضارع:</label>
+                            <select id="obj-verb-select" onchange="updateObjectivePreview()" class="w-full p-2.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-bold text-navyDeep">
+                                <option value="يعدد" data-valid="true">يعدد (سلوكي قابل للقياس)</option>
+                                <option value="يرسم" data-valid="true">يرسم (سلوكي قابل للقياس)</option>
+                                <option value="يفرق" data-valid="true">يفرق (سلوكي قابل للقياس)</option>
+                                <option value="يلتزم" data-valid="true">يلتزم (سلوكي قابل للقياس)</option>
+                                <option value="يفهم" data-valid="false" data-reason="خطأ شائع: الفعل (يفهم) عقلي داخلي غامض لا يمكن ملاحظته أو قياسه مباشرة بالعين أو الأذن؛ استبدله بـ (يوضح أو يميز).">يفهم (فعل غير قابل للقياس!)</option>
+                                <option value="يدرك" data-valid="false" data-reason="خطأ شائع: الإدراك عملية باطنية غير قابلة للقياس المباشر؛ استبدله بفعل ظاهر مثل (يستنتج أو يحدد).">يدرك (فعل غير قابل للقياس!)</option>
+                                <option value="يعرف" data-valid="false" data-reason="خطأ شائع: المعرفة حالة داخلية؛ استبدلها بفعل إجرائي يُقاس مثل (يسمي أو يصف).">يعرف (فعل غير قابل للقياس!)</option>
+                                <option value="يعدد ويشرح" data-valid="false" data-reason="خطأ صياغة: الهدف المركب يجمع بين فعلين سلوكيين في هدف واحد، مما يصعّب قياسهما بدقة؛ اقتصر على فعل واحد فقط.">يعدد ويشرح (فعل مزدوج مرفوض!)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-navyDeep mb-1">3. القائم بالسلوك:</label>
+                            <select id="obj-subject-select" onchange="updateObjectivePreview()" class="w-full p-2.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-bold text-navyDeep">
+                                <option value="الطالب" data-valid="true">الطالب</option>
+                                <option value="المتعلم" data-valid="true">المتعلم</option>
+                                <option value="المعلم" data-valid="false" data-reason="خطأ شائع: الهدف السلوكي يصف التغير المتوقع في سلوك المتعلم نفسه وليس نشاط المعلم التدريسي.">المعلم (خطأ: يصف المعلم!)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-navyDeep mb-1">4. الأداء المطلوب (المحتوى):</label>
+                            <select id="obj-content-select" onchange="updateObjectivePreview()" class="w-full p-2.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-bold text-navyDeep">
+                                <option value="معايير اختيار الوسيلة التعليمية">معايير اختيار الوسيلة التعليمية</option>
+                                <option value="خريطة مفاهيم مهارات التدريس">خريطة مفاهيم مهارات التدريس</option>
+                                <option value="بين الدافعية الداخلية والخارجية">بين الدافعية الداخلية والخارجية</option>
+                                <option value="بآداب الحوار والاستماع الصفي">بآداب الحوار والاستماع الصفي</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-navyDeep mb-1">5. مستوى الأداء (المعيار):</label>
+                            <select id="obj-standard-select" onchange="updateObjectivePreview()" class="w-full p-2.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-bold text-navyDeep">
+                                <option value="دون أخطاء.">دون أخطاء</option>
+                                <option value="بدقة وتنسيق تام.">بدقة وتنسيق تام</option>
+                                <option value="في زمن لا يتجاوز دقيقتين.">في زمن لا يتجاوز دقيقتين</option>
+                                <option value="طوال زمن الحصة الدراسية.">طوال زمن الحصة الدراسية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Live Diagnostic Output Banner -->
+                    <div id="objective-diagnostic-box" class="mt-4 p-4 rounded-xl bg-emeraldTeal/15 border-2 border-emeraldTeal">
+                        <span id="diag-status-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-emeraldTeal text-white">صياغة سلوكية صحيحة 100%</span>
+                        <p id="diag-sentence" class="font-display text-lg sm:text-xl font-black text-navyDeep mt-2">
+                            أن يعدد الطالب معايير اختيار الوسيلة التعليمية دون أخطاء.
+                        </p>
+                        <p id="diag-feedback" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                            استوفى الهدف جميع الأركان الخمسة: أداة مصدرية + فعل مضارع قابل للقياس + الطالب + الأداء المطلوب + مستوى الأداء.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Interactive 3-Domain Hierarchy Explorer -->
+                <div class="studio-glass rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="text-xs font-extrabold text-amberGold">الأداة الثانية: المستويات الهرمية والأفعال السلوكية</span>
+                            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-alabaster mt-0.5">مجالات الأهداف الثلاثة (مرتبة من القاعدة إلى القمة)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="renderDomainPyramid('cognitive')" id="dom-btn-cognitive" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emeraldTeal text-white border border-amberGold">1. الجانب المعرفي (6)</button>
+                            <button onclick="renderDomainPyramid('psychomotor')" id="dom-btn-psychomotor" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-navyDeep text-slate-300 border border-white/15 hover:border-amberGold">2. الجانب المهاري (6)</button>
+                            <button onclick="renderDomainPyramid('affective')" id="dom-btn-affective" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-navyDeep text-slate-300 border border-white/15 hover:border-amberGold">3. الجانب الوجداني (5)</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                        <!-- Stepped Pyramid (Base at bottom, Peak at top) -->
+                        <div id="pyramid-container" class="lg:col-span-7 flex flex-col-reverse gap-2"></div>
+
+                        <!-- Inspector Card -->
+                        <div class="lg:col-span-5 study-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between border-b border-slate-300 pb-2.5 mb-3">
+                                <span id="tier-rank-badge" class="text-xs font-extrabold px-2.5 py-1 rounded bg-navyDeep text-amberGold">المستوى 1 (القاعدة)</span>
+                                <span id="tier-domain-label" class="text-xs font-extrabold text-emeraldTeal">الجانب المعرفي</span>
+                            </div>
+                            <h4 id="tier-name" class="font-display text-2xl font-black text-navyDeep mb-2">مستوى التذكر</h4>
+                            <p id="tier-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3"></p>
+                            
+                            <div class="mb-3">
+                                <div class="text-xs font-extrabold text-navyDeep mb-1.5">الأفعال السلوكية الدالة على هذا المستوى:</div>
+                                <div id="tier-verbs-chips" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-amberGold/15 border border-amberGold/50">
+                                <div class="text-[11px] font-extrabold text-amber-900 mb-1">نموذج هدف تطبيقي مصاغ بالقاعدة:</div>
+                                <p id="tier-sample-goal" class="text-xs sm:text-sm font-extrabold text-navyDeep leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- MODULE 3: MOTIVATION RADAR & QUICK REFERENCE MATRIX       -->
+            <!-- ========================================================= -->
+            <section id="mode-matrix" class="hidden space-y-5 fade-in">
+                
+                <!-- Interactive 10-Behavior Motivation Radar Sorter -->
+                <div class="studio-glass rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-amberGold/20 text-amberGold">تدريب تفاعلي: رادار الدافعية (10 ممارسات)</span>
+                            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-alabaster mt-1">فرز مؤشرات وجود الدافعية وانعدامها لدى الطلاب</h2>
+                        </div>
+                        <div class="text-xs sm:text-sm font-extrabold text-slate-200 bg-navyDeep px-3 py-1.5 rounded-xl border border-white/10">
+                            النتيجة: <span id="radar-score" class="text-amberGold">0 / 10</span>
+                        </div>
+                    </div>
+
+                    <div id="radar-active-card" class="study-card rounded-xl p-5 text-center max-w-2xl mx-auto">
+                        <div class="text-xs font-bold text-slate-500 mb-1">الممارسة الطلابية رقم <span id="radar-index">1</span> من 10:</div>
+                        <p id="radar-behavior-text" class="text-base sm:text-xl font-black text-navyDeep my-3"></p>
+                        <div class="flex flex-wrap justify-center gap-3 mt-4">
+                            <button onclick="classifyBehavior(true)" class="px-5 py-3 rounded-xl bg-emeraldTeal text-white font-extrabold text-sm hover:opacity-90 transition shadow">
+                                تدل على وجود دافعية
+                            </button>
+                            <button onclick="classifyBehavior(false)" class="px-5 py-3 rounded-xl bg-coralAlert text-white font-extrabold text-sm hover:opacity-90 transition shadow">
+                                تدل على غياب الدافعية
+                            </button>
+                        </div>
+                        <div id="radar-feedback" class="hidden mt-3.5 text-xs sm:text-sm font-bold p-3 rounded-lg"></div>
+                    </div>
+                </div>
+
+                <!-- Structured Quick Reference Comparison Cards -->
+                <div class="study-card rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-wrap gap-2 border-b border-slate-300 pb-4 mb-5">
+                        <button onclick="showMatrixTab('prep')" id="mtab-prep" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-navyDeep text-amberGold">التهيئة وتنويع المثيرات</button>
+                        <button onclick="showMatrixTab('aids')" id="mtab-aids" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-200 text-navyDeep hover:bg-slate-300">الوسائل التعليمية ومراحلها</button>
+                        <button onclick="showMatrixTab('clarity')" id="mtab-clarity" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-200 text-navyDeep hover:bg-slate-300">وضوح الشرح ومعوقاته</button>
+                        <button onclick="showMatrixTab('reinforcement')" id="mtab-reinforcement" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-200 text-navyDeep hover:bg-slate-300">التعزيز والثواب والعقاب</button>
+                        <button onclick="showMatrixTab('management')" id="mtab-management" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-200 text-navyDeep hover:bg-slate-300">إدارة الصف والمشكلات</button>
+                    </div>
+
+                    <div id="matrix-tab-content" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- MODULE 4: APPLIED EXAM CHALLENGE (12 QUESTIONS)           -->
+            <!-- ========================================================= -->
+            <section id="mode-exam" class="hidden space-y-5 fade-in">
+                <div class="study-card rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 pb-4 mb-5">
+                        <div>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-navyDeep text-amberGold">محاكي أسئلة الامتحان</span>
+                            <h2 class="font-display text-xl sm:text-2xl font-black text-navyDeep mt-1.5">اختبر جاهزيتك في الفروق الدقيقة والتطبيقات</h2>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span id="exam-counter" class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-slate-200 text-navyDeep">السؤال 1 / 12</span>
+                            <span id="exam-score-pill" class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-emeraldTeal/15 text-emeraldTeal">الدرجة: 0</span>
+                        </div>
+                    </div>
+
+                    <div id="exam-question-area">
+                        <h3 id="exam-q-text" class="text-base sm:text-lg font-extrabold text-navyDeep leading-relaxed mb-4"></h3>
+                        <div id="exam-options" class="space-y-2.5"></div>
+                        <div id="exam-rationale" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm leading-relaxed border-2"></div>
+                        <div class="mt-5 flex justify-end">
+                            <button id="exam-next-btn" onclick="nextExamQuestion()" class="hidden px-5 py-3 rounded-xl bg-navyDeep text-amberGold font-extrabold text-sm hover:bg-slate-800 transition">
+                                السؤال التالي
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="exam-final-box" class="hidden text-center py-6 space-y-4">
+                        <h3 class="font-display text-2xl sm:text-3xl font-black text-navyDeep">انتهى الاختبار التطبيقي!</h3>
+                        <p id="exam-final-summary" class="text-base sm:text-lg font-extrabold text-emeraldTeal"></p>
+                        <p id="exam-final-note" class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto"></p>
+                        <button onclick="restartExam()" class="px-6 py-3 rounded-xl bg-navyDeep text-amberGold font-extrabold text-sm shadow">إعادة الاختبار</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-4 px-6 text-center text-xs text-slate-400 mt-8">
+        مختبر التدريس المصغر الحي — منصة محاكاة تفاعلية لمهارات التدريس وصياغة الأهداف • <span class="text-amberGold font-extrabold">إعداد وتطوير: زياد هزاع</span>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. CURRICULUM DATA REPOSITORY
+        // =========================================================================
+
+        const studentsRoster = [
+            { id: 1, name: "أحمد", color: "#0d9488" },
+            { id: 2, name: "سارة", color: "#f59e0b" },
+            { id: 3, name: "عمر", color: "#e11d48" },
+            { id: 4, name: "مريم", color: "#3b82f6" },
+            { id: 5, name: "يوسف", color: "#8b5cf6" },
+            { id: 6, name: "نور", color: "#10b981" }
+        ];
+
+        const scenariosData = [
+            {
+                id: 1,
+                skillName: "مهارة التهيئة الذهنية",
+                contextTag: "بداية الحصة وجذب الانتباه",
+                boardText: "بداية الحصة: الطلاب يشعرون بالفتور وذهنهم شارد خارج الفصل قبل بدء شرح مادة علمية جديدة ومجردة.",
+                aidStatus: "لا توجد وسيلة معروضة",
+                initialState: [
+                    { mood: "bored", bubble: "الحصة شكلها طويلة" },
+                    { mood: "distracted", bubble: "ينظر من النافذة" },
+                    { mood: "bored", bubble: "يتثاءب" },
+                    { mood: "neutral", bubble: "يجهز الدفتر" },
+                    { mood: "distracted", bubble: "شارد الذهن" },
+                    { mood: "bored", bubble: "ينظر للساعة" }
+                ],
+                metricsBefore: { att: 35, mot: 30, har: 55 },
+                question: "كيف ستطبق مهارة التهيئة الذهنية لبدء الدرس بفعالية؟",
+                choices: [
+                    {
+                        text: "الدخول مباشرة في قراءة التعريفات النظريّة دون مقدمات توفيراً لوقت الحصة.",
+                        isCorrect: false,
+                        metricsAfter: { att: 25, mot: 20, har: 45 },
+                        boardAfter: "المعلم يسرد التعريفات النظرية مباشرة والطلاب في حالة انفصال ذهني.",
+                        aidAfter: "بدون وسيلة أو مثال بيئي",
+                        studentReactions: [
+                            { mood: "bored", bubble: "كلام نظري جاف" },
+                            { mood: "whisper", bubble: "يتحدث مع زميله" },
+                            { mood: "bored", bubble: "ينظر للساعة" },
+                            { mood: "distracted", bubble: "فقد التركيز" },
+                            { mood: "whisper", bubble: "همس جانبي" },
+                            { mood: "bored", bubble: "ملل تام" }
+                        ],
+                        feedbackTitle: "تهيئة غير فعالة — غياب الإثارة والتشويق",
+                        feedbackText: "البدء المباشر بالمادة المجردة دون تهيئة ذهنية يفقد الطلاب عنصري الإثارة والتشويق ويجعل استقبالهم للمعلومات الجديدة ضعيفاً.",
+                        rule: "القاعدة التربوية: التهيئة الذهنية هي تهيئة أذهان الطلاب بعنصري الإثارة والتشويق لجذب انتباههم وتشويقهم للمادة العلمية الجديدة عبر عرض الوسائل المشوقة أو طرح أمثلة من البيئة."
+                    },
+                    {
+                        text: "عرض وسيلة تعليمية مشوقة وطرح أمثلة حية من البيئة المحيطة بالطلاب ترتبط بموضوع الدرس الجديد.",
+                        isCorrect: true,
+                        metricsAfter: { att: 90, mot: 86, har: 88 },
+                        boardAfter: "المعلم يعرض وسيلة مشوقة ويربطها بمثال واقعي من بيئة الطلاب.",
+                        aidAfter: "وسيلة مشوقة + مثال بيئي",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "فكرة مشوقة!" },
+                            { mood: "hand", bubble: "أعرف هذا المثال!" },
+                            { mood: "engaged", bubble: "منتبه بتركيز" },
+                            { mood: "hand", bubble: "يرفع يده للمشاركة" },
+                            { mood: "engaged", bubble: "متشوق للدرس" },
+                            { mood: "engaged", bubble: "يدون ملاحظة" }
+                        ],
+                        feedbackTitle: "أداء متميز — تفعيل عنصري الإثارة والتشويق",
+                        feedbackText: "الجمع بين الوسيلة التعليمية المشوقة والمثال الواقعي من بيئة الطالب ينقل أذهان الطلاب فوراً إلى بؤرة الدرس ويهيئهم للاستيعاب.",
+                        rule: "القاعدة التربوية: تتحقق التهيئة الذهنية بعنصري الإثارة والتشويق لجذب انتباه الطلاب وتشويقهم للمادة العلمية الجديدة عن طريق عرض الوسائل التعليمية المشوقة أو طرح أمثلة من البيئة."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                skillName: "مهارة تنويع المثيرات",
+                contextTag: "منتصف الشرح وكسر الرتابة",
+                boardText: "منتصف الحصة: المعلم يقف ثابتاً في مكان واحد ويتحدث بنبرة صوت واحدة رتيبة منذ 15 دقيقة.",
+                aidStatus: "شرح لفظي على وتيرة واحدة",
+                initialState: [
+                    { mood: "bored", bubble: "نبرة الصوت رتيبة" },
+                    { mood: "distracted", bubble: "سرحان" },
+                    { mood: "whisper", bubble: "همس خفيف" },
+                    { mood: "bored", bubble: "خمول" },
+                    { mood: "distracted", bubble: "ينظر بعيداً" },
+                    { mood: "neutral", bubble: "متعب من الرتابة" }
+                ],
+                metricsBefore: { att: 40, mot: 42, har: 52 },
+                question: "لاحظت تشتت انتباه الطلاب بسبب رتابة الأداء؛ أي مجموعة إجراءات تمثل مهارة تنويع المثيرات؟",
+                choices: [
+                    {
+                        text: "التوقف بالصمت المؤقت المفاجئ، ثم تغيير نبرة الصوت، والتحرك في غرفة الصف مع توظيف الإيماءات والإشارات وإشراك الطلاب.",
+                        isCorrect: true,
+                        metricsAfter: { att: 92, mot: 87, har: 90 },
+                        boardAfter: "المعلم يوظف الصمت المؤقت وتغيير النبرات والحركة الصفية وإشراك الطلاب.",
+                        aidAfter: "تنويع لفظي وحركي وصمت هادف",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "انتبه فجأة عند الصمت!" },
+                            { mood: "engaged", bubble: "يتابع حركة المعلم" },
+                            { mood: "hand", bubble: "يستجيب للإشارة" },
+                            { mood: "engaged", bubble: "تركيز عالٍ" },
+                            { mood: "hand", bubble: "يشارك في الحوار" },
+                            { mood: "engaged", bubble: "تفاعل نشط" }
+                        ],
+                        feedbackTitle: "تطبيق بارع لأساليب تنويع المثيرات السبعة",
+                        feedbackText: "الصمت المؤقت يقطع السرحان فوراً، وتنويع نبرات الصوت والحركة الصفية والإيماءات والإشارات وإشراك الطلاب تعيد الحيوية للموقف التعليمي.",
+                        rule: "القاعدة التربوية: أساليب تنويع المثيرات (7): استخدام الإيماءات، التحرك في غرفة الصف، استخدام تعبيرات لفظية، الصمت، توظيف الإشارات، تغيير الصوت والنبرات، والاستفادة من مشاركات الطلاب."
+                    },
+                    {
+                        text: "رفع الصوت بحدة والصراخ المستمر طوال الحصة لإجبار الطلاب على النظر إلى السبورة.",
+                        isCorrect: false,
+                        metricsAfter: { att: 48, mot: 25, har: 40 },
+                        boardAfter: "المعلم يصرخ على وتيرة عالية واحدة مما يسبب توتراً سمعياً.",
+                        aidAfter: "صوت مرتفع ثابت",
+                        studentReactions: [
+                            { mood: "bored", bubble: "صوت مزعج ومتعب" },
+                            { mood: "distracted", bubble: "توتر وانغلاق" },
+                            { mood: "bored", bubble: "تعود على الصراخ" },
+                            { mood: "distracted", bubble: "يفقد الرغبة" },
+                            { mood: "whisper", bubble: "تذمر" },
+                            { mood: "bored", bubble: "ينتظر الجرس" }
+                        ],
+                        feedbackTitle: "خلط بين تنويع الصوت ورفع الصوت الثابت",
+                        feedbackText: "الصراخ على وتيرة واحدة يتحول هو نفسه إلى مثير رتيب يعتاده الطلاب ويفقد أثره؛ المطلوب هو التغيير والتنويع في النبرات والهدوء والصمت.",
+                        rule: "القاعدة التربوية: يجب على المعلم أن يعرف كيف يتحدث ومتى يتحدث ومتى ينوّع صوته؛ فالتغيير والانتقال بين النبرات والصمت هو الذي يجذب الانتباه."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                skillName: "مهارة استخدام الوسائل التعليمية",
+                contextTag: "التوظيف السليم للوسيلة ومراحلها",
+                boardText: "أثناء شرح درس تطبيقي: انتهى المعلم للتو من عرض مجسم توضيحي على الطلاب.",
+                aidStatus: "المجسم ما زال معروضاً أمام الطلاب بعد الشرح",
+                initialState: [
+                    { mood: "distracted", bubble: "يلعب بالمجسم" },
+                    { mood: "whisper", bubble: "يتحدث عن شكل المجسم" },
+                    { mood: "distracted", bubble: "لا ينظر للمعلم" },
+                    { mood: "engaged", bubble: "فهم الفكرة" },
+                    { mood: "whisper", bubble: "منشغل بالوسيلة" },
+                    { mood: "distracted", bubble: "تشتت عن النقطة التالية" }
+                ],
+                metricsBefore: { att: 50, mot: 65, har: 55 },
+                question: "بعد أن تأكدت من رؤية الجميع للوسيلة ومشاركتهم فيها وإجابتك عن استفساراتهم، ما الإجراء الصحيح الآن؟",
+                choices: [
+                    {
+                        text: "ترك الوسيلة معروضة أمام الطلاب طوال الحصة وإضافة 4 وسائل أخرى معها لزيادة الإبهار.",
+                        isCorrect: false,
+                        metricsAfter: { att: 32, mot: 45, har: 42 },
+                        boardAfter: "ازدحام السبورة بـ 5 وسائل وبقاء الوسيلة السابقة أمام أعين الطلاب.",
+                        aidAfter: "ازدحام وتشتيت بصري",
+                        studentReactions: [
+                            { mood: "distracted", bubble: "تشتت بين الوسائل" },
+                            { mood: "whisper", bubble: "منصرف عن المعلم" },
+                            { mood: "bored", bubble: "ارتباك بصري" },
+                            { mood: "distracted", bubble: "ينظر للمجسم القديم" },
+                            { mood: "whisper", bubble: "أحاديث جانبية" },
+                            { mood: "distracted", bubble: "فقد تسلسل الدرس" }
+                        ],
+                        feedbackTitle: "مخالفة لقواعد مرحلة أثناء الاستخدام",
+                        feedbackText: "إبقاء الوسيلة أمام التلاميذ بعد انتهاء دورها يصرف انتباههم عن متابعة المعلم، كما أن ازدحام الدرس بعدد كبير من الوسائل يشتت التركيز.",
+                        rule: "القاعدة التربوية: من قواعد أثناء الاستخدام: عدم ازدحام الدرس بعدد كبير من الوسائل، وعدم إبقاء الوسيلة أمام التلاميذ بعد استخدامها تجنباً لانصرافهم عن متابعة المعلم."
+                    },
+                    {
+                        text: "رفع الوسيلة وإبعادها فور انتهاء دورها لتجنب تشتت الطلاب، ثم تقويمها وصيانتها وحفظها بعد الانتهاء.",
+                        isCorrect: true,
+                        metricsAfter: { att: 91, mot: 88, har: 92 },
+                        boardAfter: "تم رفع الوسيلة في التوقيت المناسب وعاد تركيز الطلاب الكامل للمعلم.",
+                        aidAfter: "تم رفع الوسيلة وحفظها بنظام",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "عاد التركيز للمعلم" },
+                            { mood: "engaged", bubble: "فهم ووضوح تام" },
+                            { mood: "engaged", bubble: "يوفر 40% من الجهد!" },
+                            { mood: "hand", bubble: "مستعد للخطوة التالية" },
+                            { mood: "engaged", bubble: "يدون الخلاصة" },
+                            { mood: "engaged", bubble: "انتباه كامل" }
+                        ],
+                        feedbackTitle: "توظيف مثالي لمراحل الوسيلة التعليمية",
+                        feedbackText: "الوسيلة أداة مساعدة لا تحل محل المعلم؛ ورفعها فور أداء مهمتها يحمي الطلاب من التشتت، يليها بعد الانتهاء: التقويم، الصيانة، والحفظ.",
+                        rule: "القاعدة التربوية: الوسائل توفر نحو 40% من الوقت والجهد عند استخدامها صحيحاً، وتمر بـ 3 مراحل: ما قبل الاستخدام (الإعداد)، أثناء الاستخدام (العرض ورفعها فور الانتهاء)، وما بعد الاستخدام (التقويم، الصيانة، الحفظ)."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                skillName: "مهارة إثارة الدافعية للتعلم",
+                contextTag: "التحول من الدافعية الخارجية للداخلية",
+                boardText: "الطلاب يسألون: لماذا ندرس هذا الموضوع؟ لا فائدة له في حياتنا إلا درجات الامتحان!",
+                aidStatus: "تساؤل الطلاب عن جدوى التعلم",
+                initialState: [
+                    { mood: "bored", bubble: "ندرس للامتحان فقط" },
+                    { mood: "distracted", bubble: "ينظر للساعة" },
+                    { mood: "bored", bubble: "ما فائدة هذا الدرس؟" },
+                    { mood: "neutral", bubble: "حفظ بلا رغبة" },
+                    { mood: "bored", bubble: "لا يشارك" },
+                    { mood: "distracted", bubble: "ملل" }
+                ],
+                metricsBefore: { att: 48, mot: 28, har: 60 },
+                question: "كيف تثير الدافعية الداخلية الأقوى أثراً لدى الطلاب بدلاً من الاكتفاء بالدرجات (الدافعية الخارجية)؟",
+                choices: [
+                    {
+                        text: "ربط أهداف الدرس بحاجات الطلاب وواقع حياتهم، وإثارة الأسئلة التي تتطلب التفكير مع تعزيز إجاباتهم، ومشاركتهم في تصميم مواقف التعلم.",
+                        isCorrect: true,
+                        metricsAfter: { att: 90, mot: 94, har: 90 },
+                        boardAfter: "المعلم يربط الدرس بحاجات الطلاب الواقعية ويطرح سؤالاً مثيراً للتفكير.",
+                        aidAfter: "ربط بواقع الحياة + أسئلة تفكير",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "الدرس يمس حياتي فعلاً!" },
+                            { mood: "hand", bubble: "أقترح نشاطاً عملياً!" },
+                            { mood: "engaged", bubble: "يسجل ملاحظات بشغف" },
+                            { mood: "hand", bubble: "يسأل بعمق عن الموضوع" },
+                            { mood: "engaged", bubble: "يسرع لإنجاز المهمة" },
+                            { mood: "engaged", bubble: "حماس داخلي حقيقي" }
+                        ],
+                        feedbackTitle: "نجاح في إشعال الدافعية الداخلية",
+                        feedbackText: "الدافعية نفسياً حالة توتر تدفع الإنسان لإشباع حاجاته؛ وعندما يشعر الطالب أن الدرس يشبع حاجة في حياته الواقعية تتفجر دافعيته الداخلية.",
+                        rule: "القاعدة التربوية: الدافعية الداخلية أقوى أثراً من الخارجية؛ وتُثار بربط الموضوعات بواقع الحياة، تنويع استراتيجيات التدريس، إثارة أسئلة التفكير، التنويع بالمثيرات، ومشاركة الطلاب في تصميم مواقف التعلم."
+                    },
+                    {
+                        text: "تهديد الطلاب بالرسوب والاكتفاء بالقول إن المادة مقررة في الامتحان ولا بد من حفظها كما هي.",
+                        isCorrect: false,
+                        metricsAfter: { att: 52, mot: 22, har: 48 },
+                        boardAfter: "المعلم يركز على رهبة الامتحان والدرجات كمحرك وحيد.",
+                        aidAfter: "دافعية خارجية ضعيفة الأثر",
+                        studentReactions: [
+                            { mood: "bored", bubble: "خوف وتوتر سلبي" },
+                            { mood: "distracted", bubble: "ينظر للساعة" },
+                            { mood: "bored", bubble: "حفظ آلي مؤقت" },
+                            { mood: "distracted", bubble: "لا يسأل ولا يبادر" },
+                            { mood: "bored", bubble: "انعدام الشغف" },
+                            { mood: "whisper", bubble: "إجابات غير مرتبطة" }
+                        ],
+                        feedbackTitle: "اعتماد على دافعية خارجية هشة",
+                        feedbackText: "الاعتماد على الدرجات أو الجوائز أو التهديد يخلق دافعية خارجية مؤقتة تزول بمجرد انتهاء الامتحان، ولا يشبع حاجات المتعلم الحقيقية.",
+                        rule: "القاعدة التربوية: دور المعلم إشعار التلاميذ بأن تحصيل أهداف الدرس يشبع حاجاتهم، لأن الدافعية الداخلية أبقى وأقوى أثراً من الدافعية الخارجية."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                skillName: "مهارة وضوح الشرح والتفسير",
+                contextTag: "التسلسل المنطقي واللغة المناسبة",
+                boardText: "شرح قاعدة علمية معقدة: الطلاب يبدون حيرة وصعوبة في ربط الأفكار ببعضها.",
+                aidStatus: "شرح قاعدة جديدة للطلاب",
+                initialState: [
+                    { mood: "distracted", bubble: "مصطلحات معقدة جداً!" },
+                    { mood: "bored", bubble: "ما علاقة هذه الفكرة بالسابقة؟" },
+                    { mood: "distracted", bubble: "جمل غير مكتملة" },
+                    { mood: "neutral", bubble: "يحاول الفهم بصعوبة" },
+                    { mood: "whisper", bubble: "يسأل زميله: ماذا يقصد؟" },
+                    { mood: "bored", bubble: "ارتباك ذهني" }
+                ],
+                metricsBefore: { att: 45, mot: 45, har: 58 },
+                question: "أي أسلوب يضمن أعلى درجات وضوح الشرح والتفسير وتنمية الفهم والتطبيق والتحليل والتركيب؟",
+                choices: [
+                    {
+                        text: "استخدام عبارات متخصصة أعلى من قاموس الطلاب والانتقال السريع بين أفكار جديدة دون ربطها بالأفكار المطروحة.",
+                        isCorrect: false,
+                        metricsAfter: { att: 30, mot: 28, har: 48 },
+                        boardAfter: "المعلم يقع في نقص الطلاقة ونقص الاستمرارية ومفردات بعيدة عن قاموس الطلاب.",
+                        aidAfter: "معوقات الشرح نشطة",
+                        studentReactions: [
+                            { mood: "bored", bubble: "لم أفهم شيئاً" },
+                            { mood: "distracted", bubble: "كلمات غامضة" },
+                            { mood: "whisper", bubble: "تشويش في الفصل" },
+                            { mood: "bored", bubble: "انقطاع الأفكار" },
+                            { mood: "distracted", bubble: "فقدان التركيز" },
+                            { mood: "bored", bubble: "صعوبة بالغة" }
+                        ],
+                        feedbackTitle: "الوقوع في المهارات غير المرغوبة ومعوقات الشرح",
+                        feedbackText: "الانتقال بين الأفكار دون ربط يُسمى (نقص الاستمرارية)، واستخدام مفردات بعيدة عن قاموس الطلاب اللغوي يعوق الفهم تماماً.",
+                        rule: "القاعدة التربوية: يجب تجنب المهارات الأربع غير المرغوبة: نقص الطلاقة، نقص الاستمرارية، عدم وضوح المعنى، واستخدام المفردات غير الملائمة."
+                    },
+                    {
+                        text: "اتباع أسلوب (قانون – مثال – قانون) بتفسير متسلسل مترابط، ومفردات تناسب قاموس الطلاب اللغوي مع المعينات والإسهاب المقصود.",
+                        isCorrect: true,
+                        metricsAfter: { att: 93, mot: 89, har: 92 },
+                        boardAfter: "القاعدة (قانون) ← تطبيق عملي (مثال) ← تأكيد القاعدة (قانون) بلغة واضحة.",
+                        aidAfter: "أسلوب: قانون – مثال – قانون",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "المثال أوضح القانون تماماً!" },
+                            { mood: "engaged", bubble: "تسلسل منطقي رائع" },
+                            { mood: "hand", bubble: "أستطيع إعطاء مثال آخر!" },
+                            { mood: "engaged", bubble: "لغة سهلة ومفهومة" },
+                            { mood: "engaged", bubble: "استيعاب وتحليل" },
+                            { mood: "engaged", bubble: "وضوح تام" }
+                        ],
+                        feedbackTitle: "إتقان المهارات الفرعية المرغوبة للشرح",
+                        feedbackText: "توظيف التفسير المتسلسل المترابط وصيغة (قانون – مثال – قانون) مع التكرار المقصود يجعل المعرفة تنتقل من الفهم إلى التطبيق والتحليل والتركيب.",
+                        rule: "القاعدة التربوية: المهارات الأربع المرغوبة لوضوح الشرح: التفسير المتسلسل المترابط، أسلوب (قانون – مثال – قانون)، المعينات السمعية والبصرية، والإسهاب والتكرار المقصود."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                skillName: "مهارة التعزيز",
+                contextTag: "التعزيز الفوري وتعديل السلوك",
+                boardText: "أجاب طالب متردد إجابة صحيحة، بينما طالب آخر كان محروماً من نشاط التزم بالهدوء والانضباط.",
+                aidStatus: "موقف تفاعل لفظي وسلوكي",
+                initialState: [
+                    { mood: "hand", bubble: "أجاب بتردد: هل إجابتي صح؟" },
+                    { mood: "neutral", bubble: "التزم بالهدوء بعد تنبيه" },
+                    { mood: "engaged", bubble: "ينتظر رد فعل المعلم" },
+                    { mood: "neutral", bubble: "متابع" },
+                    { mood: "engaged", bubble: "ينتظر التقييم" },
+                    { mood: "neutral", bubble: "هدوء" }
+                ],
+                metricsBefore: { att: 65, mot: 55, har: 65 },
+                question: "كيف تطبق أسس التعزيز الإيجابي والسلبي بشكل تربوي سليم في هذا الموقف؟",
+                choices: [
+                    {
+                        text: "تعزيز الطالب المجيب فوراً بالمدح وتكرار إجابته السليمة، وتطبيق التعزيز السلبي مع الطالب المنضبط بإيقاف العقاب (إلغاء الحرمان) فور التزامه.",
+                        isCorrect: true,
+                        metricsAfter: { att: 94, mot: 95, har: 94 },
+                        boardAfter: "تعزيز فوري ومتناسب + إيقاف العقاب عند تحقق السلوك المرغوب (تعزيز سلبي).",
+                        aidAfter: "تعزيز فوري + تعزيز سلبي سليم",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "زادت ثقتي بنفسي!" },
+                            { mood: "engaged", bubble: "شكراً لإلغاء العقاب!" },
+                            { mood: "hand", bubble: "أريد المشاركة أيضاً!" },
+                            { mood: "engaged", bubble: "عدالة وتشجيع" },
+                            { mood: "engaged", bubble: "حماس للمنافسة" },
+                            { mood: "engaged", bubble: "تقدير وتفاعل" }
+                        ],
+                        feedbackTitle: "تطبيق دقيق لأسس التعزيز وأنواعه",
+                        feedbackText: "التعزيز الفوري عقب السلوك مباشرة يحفظ قيمته، والتعزيز السلبي يعني إيقاف العقاب إذا أدى الطالب السلوك المرغوب فيه بشكل ملائم.",
+                        rule: "القاعدة التربوية: التعزيز الإيجابي (لفظي وغير لفظي) يدعم السلوك، والتعزيز السلبي هو إيقاف العقاب عند أداء السلوك المرغوب. ومن أسسه الخمسة: الفورية، التناسب، الاقتصار على السلوك الظاهري، الاعتدال، والتنويع وكسر الروتين."
+                    },
+                    {
+                        text: "تأجيل المدح إلى نهاية الأسبوع ومعاقبة الطالب المشاغب بدنياً أو الاستمرار في عقابه رغم التزامه.",
+                        isCorrect: false,
+                        metricsAfter: { att: 45, mot: 30, har: 35 },
+                        boardAfter: "تأخير التعزيز يُفقده قيمته، واستمرار العقاب رغم التحسن يُحبط الطالب.",
+                        aidAfter: "خلل في أسس التعزيز",
+                        studentReactions: [
+                            { mood: "bored", bubble: "المعلم لم يهتم بإجابتي" },
+                            { mood: "whisper", bubble: "لا فائدة من التزامي" },
+                            { mood: "distracted", bubble: "توتر وخوف" },
+                            { mood: "bored", bubble: "فقدان الحافز" },
+                            { mood: "whisper", bubble: "استياء صفي" },
+                            { mood: "distracted", bubble: "تراجع المشاركة" }
+                        ],
+                        feedbackTitle: "خطأ في التوقيت ومفهوم العقاب",
+                        feedbackText: "معززات السلوك تفقد قيمتها إذا لم تعقب السلوك مباشرة، كما أن العقاب التربوي هو الحرمان من المشاركة في نشاط محبب ولا يُقصد به إطلاقاً العقاب البدني.",
+                        rule: "القاعدة التربوية: يجب أن يتم التعزيز عقب حدوث السلوك مباشرة، والعقاب التربوي هو الحرمان من نشاط محبب وليس العقاب البدني مطلقاً."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                skillName: "مهارة إدارة مواقف الصف",
+                contextTag: "التعامل مع المشكلات الصفية",
+                boardText: "ظهور أحاديث جانبية بين طالبين، ومقاطعة طالب آخر بقوله (أنا.. أنا.. أنا)، وتمرد طالب مراهق برفض تنفيذ النشاط.",
+                aidStatus: "مواجهة مشكلتي التواصل وطبيعة المراهق",
+                initialState: [
+                    { mood: "whisper", bubble: "أحاديث جانبية مستمرة" },
+                    { mood: "whisper", bubble: "يضحك مع زميله" },
+                    { mood: "hand", bubble: "أنا.. أنا.. أنا بدون إذن!" },
+                    { mood: "distracted", bubble: "لن أفعل هذا النشاط!" },
+                    { mood: "bored", bubble: "تشويش في الصف" },
+                    { mood: "neutral", bubble: "ينتظر تصرف المعلم" }
+                ],
+                metricsBefore: { att: 35, mot: 40, har: 30 },
+                question: "باعتبار إدارة الصف علماً وفناً، ما الحزمة المتكاملة لمعالجة هذه المشكلات الصفية؟",
+                choices: [
+                    {
+                        text: "تفعيل قواعد النظام وآداب الحوار، نقل أحد المتحدثين جانباً وإشراكهم في أنشطة جماعية، واتباع المدخل الإنساني والعدل وإقناع المراهق بفائدة المادة والنشاط.",
+                        isCorrect: true,
+                        metricsAfter: { att: 92, mot: 90, har: 95 },
+                        boardAfter: "انضباط صفي قائم على القواعد الواضحة، العمل الجماعي، والاتزان والعدل.",
+                        aidAfter: "إدارة صفية علمية وإنسانية",
+                        studentReactions: [
+                            { mood: "engaged", bubble: "اندماج في النشاط الجماعي" },
+                            { mood: "engaged", bubble: "التزام بآداب الحوار" },
+                            { mood: "hand", bubble: "يرفع يده بهدوء واستئذان" },
+                            { mood: "engaged", bubble: "اقتنع بأهمية النشاط!" },
+                            { mood: "engaged", bubble: "مناخ صفي آمن وعادل" },
+                            { mood: "engaged", bubble: "تعاون مثمر" }
+                        ],
+                        feedbackTitle: "إدارة صفية حكيمة تجمع بين العلم والفن",
+                        feedbackText: "عالجت مشكلات التواصل (الأحاديث الجانبية وعدم ضبط الحوار) بالتدريب على النظام والنقل المكاني والعمل الجماعي، وعالجت تمرد المراهق بالعدل والمدخل الإنساني وإقناعه بفائدة المادة.",
+                        rule: "القاعدة التربوية: إدارة الصف فن وعلم؛ تُعالج مشكلات التواصل بالتدريب على النظام والنقل المكاني والعمل الجماعي، وتُعالج مشكلات المعلم والمتعلم بالإخلاص والعدل والمرونة وإقناع الطالب بفائدة المادة."
+                    },
+                    {
+                        text: "محاباة الطلاب المتفوقين وتجاهل الباقين، والدخول في جدال غاضب وتأنيب قاسٍ أمام الفصل بأكمله.",
+                        isCorrect: false,
+                        metricsAfter: { att: 30, mot: 20, har: 22 },
+                        boardAfter: "فقدان الاحترام وتصاعد التمرد بسبب المحاباة وعدم الاتزان الانفعالي.",
+                        aidAfter: "تفكك المناخ الصفي",
+                        studentReactions: [
+                            { mood: "whisper", bubble: "المعلم غير عادل!" },
+                            { mood: "distracted", bubble: "تحدٍ وعناد أكبر" },
+                            { mood: "whisper", bubble: "فوضى عارمة" },
+                            { mood: "distracted", bubble: "كراهية للمادة والمعلم" },
+                            { mood: "bored", bubble: "انعدام الأمان النفسي" },
+                            { mood: "whisper", bubble: "انقسام في الصف" }
+                        ],
+                        feedbackTitle: "أسباب تؤدي لتفاقم المشكلات الصفية",
+                        feedbackText: "المعاملة غير العادلة والمحاباة وعدم الاتزان تفقد المعلم احترام الطلاب وتزيد من تمرد المراهقين وكراهيتهم للمادة.",
+                        rule: "القاعدة التربوية: من أسباب المشكلات الصفية: ضعف شخصية المعلم، عدم الجدية، المعاملة غير العادلة والمحاباة، وعدم إدراك التلاميذ لأهمية المادة في حياتهم."
+                    }
+                ]
+            }
+        ];
+
+        // Behavioral Objectives Domains Data (Exact levels & verbs from curriculum)
+        const domainsData = {
+            cognitive: {
+                title: "الجانب المعرفي (6 مستويات)",
+                levels: [
+                    {
+                        rank: 1,
+                        name: "تذكر",
+                        desc: "استدعاء المعلومات والحقائق والمصطلحات كما درسها الطالب دون تغيير.",
+                        verbs: ["يعدد", "يسمي", "يصف"],
+                        sample: "أن يعدد الطالب أنواع التعزيز الإيجابي والسلبي دون أخطاء."
+                    },
+                    {
+                        rank: 2,
+                        name: "فهم",
+                        desc: "استيعاب معنى المادة العلمية والقدرة على تفسيرها أو إعادة صياغتها وترتيبها.",
+                        verbs: ["يميز", "يستنتج", "يكتب", "يعيد صياغة", "يستدل", "يرتب"],
+                        sample: "أن يميز الطالب بين التعزيز السلبي والعقاب التربوي بأسلوبه الخاص."
+                    },
+                    {
+                        rank: 3,
+                        name: "تطبيق",
+                        desc: "توظيف القواعد والقوانين والمفاهيم المجردة في مواقف تعليمية جديدة.",
+                        verbs: ["يستخدم", "يطبق", "يربط", "يحل", "يجرب", "يخطط", "ينشئ"],
+                        sample: "أن يطبق الطالب خطوات التهيئة الذهنية في موقف تدريسي مصغر بنجاح."
+                    },
+                    {
+                        rank: 4,
+                        name: "تحليل",
+                        desc: "تفكيك الموضوع إلى مكوناته الجزئية وإدراك العلاقات والفروق بينها.",
+                        verbs: ["يحلل", "يستنتج", "يصنف", "يستدل", "يفرق", "يوضح"],
+                        sample: "أن يفرق الطالب بين معوقات الشرح والمهارات المرغوبة في ثلاث نقاط."
+                    },
+                    {
+                        rank: 5,
+                        name: "تقويم",
+                        desc: "البناء والتصميم والتلخيص والتأليف واقتراح الحلول المتكاملة.",
+                        verbs: ["يصمم", "يكتب موضوعاً", "يصنف", "يقترح", "يلخص", "يؤلف", "يخطط", "يربط"],
+                        sample: "أن يلخص الطالب استراتيجيات إثارة الدافعية الخمس في جدول مقارن بدقة."
+                    },
+                    {
+                        rank: 6,
+                        name: "إبداع",
+                        desc: "إصدار الأحكام النقدية وإبداء الرأي والبرهنة والإثبات القائم على المعايير.",
+                        verbs: ["يقيم", "يحكم", "يبدي رأيه", "يبرهن", "يثبت"],
+                        sample: "أن يقيم الطالب أداء زميله في استخدام الوسيلة التعليمية في ضوء المعايير."
+                    }
+                ]
+            },
+            psychomotor: {
+                title: "الجانب المهاري (6 مستويات)",
+                levels: [
+                    {
+                        rank: 1,
+                        name: "الملاحظة",
+                        desc: "الانتباه الحسي الدقيق لخطوات الأداء المهاري أو الأدوات المستخدمة.",
+                        verbs: ["يكشف", "يختار", "يعزل"],
+                        sample: "أن يختار الطالب الوسيلة التعليمية المناسبة لأهداف الدرس بدقة."
+                    },
+                    {
+                        rank: 2,
+                        name: "التهيئة",
+                        desc: "الاستعداد العقلي والجسمي والانفعالي للبدء في تنفيذ المهارة.",
+                        verbs: ["يبدي", "يظهر", "يتطوع"],
+                        sample: "أن يتطوع الطالب لعرض نموذج عملي لمهارة تنويع المثيرات أمام زملائه."
+                    },
+                    {
+                        rank: 3,
+                        name: "الآلية",
+                        desc: "أداء المهارة بثقة وتعود دون تردد بعد التدريب عليها.",
+                        verbs: ["يتعود", "يرسم", "ينفذ", "يجرب", "يركب"],
+                        sample: "أن يركب الطالب أجزاء جهاز عرض الشرائح التعليمية في زمن لا يتجاوز دقيقتين."
+                    },
+                    {
+                        rank: 4,
+                        name: "الإتقان",
+                        desc: "أداء المهارة بدقة عالية وسرعة وتنسيق دون أخطاء.",
+                        verbs: ["ينظم", "ينسق", "يفحص", "يرسم", "يقيس"],
+                        sample: "أن يرسم الطالب خريطة مفاهيم لمهارات التدريس الأساسية بدقة وتنسيق تام."
+                    },
+                    {
+                        rank: 5,
+                        name: "التكيف",
+                        desc: "تعديل المهارة وتطويعها لتناسب مواقف جديدة أو ظروفاً طارئة.",
+                        verbs: ["يكيف", "يهذب", "ينوع", "يضبط", "ينقح"],
+                        sample: "أن ينوع الطالب نبرات صوته وإيماءاته وفق تغير تفاعل الطلاب أثناء الحصة."
+                    },
+                    {
+                        rank: 6,
+                        name: "الإبداع",
+                        desc: "ابتكار وتصميم نماذج أو وسائل تعليمية جديدة غير مسبوقة.",
+                        verbs: ["يصمم", "يبتكر", "يخترع", "يطور", "يستخدم"],
+                        sample: "أن يصمم الطالب وسيلة تعليمية بصرية من خامات البيئة بتكلفة منخفضة."
+                    }
+                ]
+            },
+            affective: {
+                title: "الجانب الوجداني (5 مستويات)",
+                levels: [
+                    {
+                        rank: 1,
+                        name: "الاستقبال",
+                        desc: "الانتباه والإصغاء والوعي بوجود موضوع أو قيمة تربوية.",
+                        verbs: ["يتابع", "يصغي", "ينتبه", "يبدي اهتمام"],
+                        sample: "أن يصغي الطالب باهتمام لتعليمات المعلم أثناء الحوار الصفي."
+                    },
+                    {
+                        rank: 2,
+                        name: "الاستجابة",
+                        desc: "التفاعل الإيجابي والمشاركة الفعلية في المناقشة والأنشطة.",
+                        verbs: ["يجيب", "يقرر", "يختار", "يناقش"],
+                        sample: "أن يناقش الطالب زملاءه في آداب المعاملة والنظام داخل الصف بإيجابية."
+                    },
+                    {
+                        rank: 3,
+                        name: "التقييم",
+                        desc: "إعطاء قيمة وتقدير ذاتي للسلوك التربوي والمبادرة إليه.",
+                        verbs: ["يقدر", "يتابع", "يبادر"],
+                        sample: "أن يقدر الطالب دور الوسائل التعليمية في توفير وقت وجهد التعلم."
+                    },
+                    {
+                        rank: 4,
+                        name: "التنظيم القيمي",
+                        desc: "بناء منظومة قيمية متماسكة والالتزام بها والدفاع عنها.",
+                        verbs: ["يتمسك", "ينظم", "يغير", "يدعم", "يصحح", "يلتزم", "يرتب"],
+                        sample: "أن يلتزم الطالب بآداب الحوار والاستماع أثناء المناقشة طوال الحصة."
+                    },
+                    {
+                        rank: 5,
+                        name: "التمييز",
+                        desc: "أن تصبح القيمة جزءاً ثابتاً وأصيلاً من شخصية المتعلم وسلوكه.",
+                        verbs: ["يراجع", "يؤدي", "يظهر", "يؤثر", "يسأل", "يعدل", "يضبط"],
+                        sample: "أن يضبط الطالب انفعالاته ويظهر العدل والموضوعية في تقييم زملائه."
+                    }
+                ]
+            }
+        };
+
+        // All 10 Student Classroom Behaviors for Motivation Radar
+        const radarBehaviors = [
+            { text: "يلعب الطلاب أثناء الحصة", motivated: false, reason: "اللعب أثناء الحصة يدل على غياب الدافعية وعدم ارتباط الدرس بحاجاتهم." },
+            { text: "يسجل الطلاب ملاحظات أثناء الحصة", motivated: true, reason: "تسجيل الملاحظات يدل على وجود دافعية وتركيز مع الشرح." },
+            { text: "الإسراع إلى إنجاز ما يكلفهم به المعلم", motivated: true, reason: "المبادرة والسرعة في إنجاز التكليفات دليل واضح على وجود دافعية." },
+            { text: "إجابات الطلاب لا ترتبط بأسئلة المعلم", motivated: false, reason: "تقديم إجابات غير مرتبطة بالأسئلة يدل على التشتت وغياب الدافعية." },
+            { text: "اقتراح أنشطة غير التي اقترحها المعلم", motivated: true, reason: "اقتراح أنشطة إضافية يعكس شغف الطلاب ووجود دافعية عالية." },
+            { text: "طرح أسئلة على المعلم", motivated: true, reason: "طرح الأسئلة حول موضوع الدرس مؤشر على الفضول العلمي والدافعية." },
+            { text: "طلب مساعدة المعلم حول موضوع الدرس", motivated: true, reason: "طلب المساعدة لفهم الدرس يدل على الرغبة في الإتقان ووجود دافعية." },
+            { text: "يكثر الطلاب من النظر إلى ساعاتهم", motivated: false, reason: "كثرة النظر إلى الساعات تدل على الملل والرغبة في انتهاء الحصة (غياب الدافعية)." },
+            { text: "لا يجيب إلا القليل منهم على أسئلة المعلم", motivated: false, reason: "إحجام أغلب الطلاب عن الإجابة يدل على انخفاض الدافعية الصفية." },
+            { text: "يخرج الطلاب مع معلمهم بعد انتهاء الحصة وهم يوجهون له الأسئلة", motivated: true, reason: "استمرار الحوار والأسئلة بعد انتهاء الحصة قمة الدافعية الداخلية." }
+        ];
+
+        // Quick Reference Comparison Tabs
+        const matrixTabsData = {
+            prep: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2 border-b border-slate-200 pb-1.5">1. مهارة التهيئة الذهنية</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2"><strong>المفهوم والهدف:</strong> تهيئة أذهان الطلاب بعنصري <strong>الإثارة والتشويق</strong>؛ لجذب انتباههم وتشويقهم للمادة العلمية الجديدة.</p>
+                        <ul class="text-xs sm:text-sm space-y-1 text-slate-800 list-disc pr-4 font-semibold">
+                            <li>عرض الوسائل التعليمية المشوقة.</li>
+                            <li>طرح أمثلة من البيئة المحيطة بالطلاب.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2 border-b border-slate-200 pb-1.5">2. مهارة تنويع المثيرات (7 أساليب)</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2"><strong>المفهوم:</strong> قدرة المعلم على معرفة كيف يتحدث، ومتى يتحدث، ومتى ينوّع صوته ليكون حديثه معبّراً ومثيراً للانتباه.</p>
+                        <ul class="text-xs sm:text-sm space-y-1 text-slate-800 list-disc pr-4 font-semibold">
+                            <li>استخدام الإيماءات + توظيف الإشارات.</li>
+                            <li>التحرك في غرفة الصف + الصمت المؤقت.</li>
+                            <li>استخدام تعبيرات لفظية + تغيير الصوت والنبرات + الاستفادة من مشاركات الطلاب.</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            aids: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2 border-b border-slate-200 pb-1.5">المبدأ السيكولوجي وأهمية الوسائل</h4>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-slate-800 list-disc pr-4">
+                            <li><strong>المبدأ السيكولوجي:</strong> الفرد يدرك الأشياء التي يراها إدراكاً أفضل وأوضح مما لو قرأ عنها أو سمعها.</li>
+                            <li><strong>توفير الجهد والمال:</strong> توفر وقت وجهد المعلم والمتعلم بنحو <strong>40%</strong> عند استخدامها صحيحاً.</li>
+                            <li><strong>علاقتها بالمعلم:</strong> لا تغني عن المعلم ولا تحل محله مهما تطورت تكنولوجياً.</li>
+                            <li><strong>المعايير الخمسة للاختيار:</strong> تناسبها مع الأهداف، دقة المادة العلمية ومناسبتها للموضوع، إمكانية توظيفها، إمكانية استخدامها، ومناسبتها للطلاب.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2 border-b border-slate-200 pb-1.5">مراحل الاستخدام وتصنيف الحواس الخمس</h4>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-slate-800 list-disc pr-4">
+                            <li><strong>1. ما قبل الاستخدام (الإعداد):</strong> تحديد الوسيلة، التأكد من توافرها، وتهيئة مكان العرض للرؤية والسمع.</li>
+                            <li><strong>2. أثناء الاستخدام:</strong> التمهيد، التوقيت والمكان المناسبان، مشاركة الطلاب، عدم الازدحام، و<strong>عدم إبقائها أمام التلاميذ بعد استخدامها</strong>.</li>
+                            <li><strong>3. ما بعد الاستخدام:</strong> <strong>التقويم</strong> (قياس الفعالية) + <strong>الصيانة</strong> (إصلاح وتنظيف) + <strong>الحفظ</strong> (التخزين السليم).</li>
+                            <li><strong>تصنيف الحواس:</strong> بصرية (سبورة، خرائط، نماذج)، سمعية (راديو، إذاعة، تسجيلات)، سمعية بصرية (فيديو، تلفزيون، مسرح عرائس).</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            clarity: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-emeraldTeal/10 border border-emeraldTeal">
+                        <h4 class="font-extrabold text-emeraldTeal text-base mb-2">المهارات الفرعية المرغوبة (4 مهارات)</h4>
+                        <ol class="text-xs sm:text-sm space-y-1.5 text-navyDeep list-decimal pr-5 font-bold">
+                            <li>استخدام التفسير المتسلسل المترابط.</li>
+                            <li>أسلوب <strong>(قانون – مثال – قانون)</strong>.</li>
+                            <li>استخدام المعينات السمعية والبصرية.</li>
+                            <li>الإسهاب والتكرار المقصود.</li>
+                        </ol>
+                    </div>
+                    <div class="p-4 rounded-xl bg-coralAlert/10 border border-coralAlert">
+                        <h4 class="font-extrabold text-coralAlert text-base mb-2">المهارات غير المرغوبة (4) + معوقات الشرح (5)</h4>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-navyDeep list-disc pr-4">
+                            <li><strong>نقص الطلاقة:</strong> تقديم جمل ناقصة أو أُعيد صياغتها بشكل غير مناسب.</li>
+                            <li><strong>نقص الاستمرارية:</strong> عرض فكرة جديدة دون ربطها بالأفكار المطروحة.</li>
+                            <li>عدم وضوح النص أو المعنى، واستخدام المفردات غير الملائمة.</li>
+                            <li><strong>معوقات الشرح الـ 5:</strong> غموض العبارات، بعدها عن قاموس الطلاب اللغوي، رتابة الدرس، غياب التسلسل، وعوامل التشتت الصفية.</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            reinforcement: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2">أنواع التعزيز والثواب والعقاب التربوي</h4>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-slate-800 list-disc pr-4">
+                            <li><strong>التعزيز الإيجابي:</strong> لفظي (كلمات المدح وتكرار الإجابة السليمة) وغير لفظي (تعبيرات الوجه وحركات الرضا).</li>
+                            <li><strong>التعزيز السلبي:</strong> إيقاف العقاب إذا أدى الطلاب السلوك المرغوب فيه بشكل ملائم.</li>
+                            <li><strong>العقاب التربوي:</strong> رادع يصحح السلوك عبر <strong>حرمان المتعلم من المشاركة في نشاط محبب له</strong>، وليس العقاب البدني إطلاقاً.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amberGold/15 border border-amberGold">
+                        <h4 class="font-extrabold text-amber-900 text-base mb-2">الأسس الخمسة لتطبيق التعزيز</h4>
+                        <ol class="text-xs sm:text-sm space-y-1.5 text-navyDeep list-decimal pr-5 font-bold">
+                            <li><strong>الفورية:</strong> عقب السلوك مباشرة لأن المعززات تفقد قيمتها إذا تأخرت.</li>
+                            <li><strong>التناسب:</strong> أن يتناسب مع نوع السلوك والموقف.</li>
+                            <li><strong>الاقتصار على السلوك الظاهري</strong> في الموقف التعليمي.</li>
+                            <li><strong>الاعتدال:</strong> عدم القسوة في العقاب.</li>
+                            <li><strong>التنويع وكسر الروتين:</strong> بعيداً عن الروتينية وكلما احتاج التلميذ إليه.</li>
+                        </ol>
+                    </div>
+                </div>
+            `,
+            management: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2">1. مشكلات نقص الاتصال والتواصل</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>المظاهر:</strong> الأحاديث الجانبية (التشويش والفوضى)، وعدم ضبط الحوار (ترديد "أنا.. أنا.. أنا"، الإجابة بدون إذن).</p>
+                        <p class="text-xs sm:text-sm text-emeraldTeal font-extrabold">الحلول: التدريب على قواعد النظام، العمل الجماعي، نقل أحد التلاميذ من مكانه، المدخل الإنساني، والتعزيز المتنوع.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-slate-300">
+                        <h4 class="font-extrabold text-navyDeep text-base mb-2">2. مشكلات المعلم والمتعلم (المراهقة)</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>الأسباب:</strong> تمرد المراهق وإثبات الذات، ضعف شخصية المعلم وعدم جديته، المعاملة غير العادلة والمحاباة، كراهية المادة.</p>
+                        <p class="text-xs sm:text-sm text-emeraldTeal font-extrabold">الحلول: الإخلاص والالتزام بالوقت، الاتزان والمرونة والعدل، التخطيط الجيد، وإقناع التلميذ بفائدة المادة في حياته.</p>
+                    </div>
+                </div>
+            `
+        };
+
+        // 12 Applied Exam Questions
+        const examQuestions = [
+            {
+                q: "إيقاف العقاب عن الطالب بمجرد قيامه بأداء السلوك المرغوب فيه بشكل ملائم يُعد تطبيقاً لـ:",
+                options: ["العقاب التربوي", "التعزيز السلبي", "التعزيز الإيجابي غير اللفظي", "إثارة الدافعية الخارجية"],
+                answer: 1,
+                rationale: "التعزيز السلبي هو إيقاف العقاب إذا أدى الطلاب السلوك المرغوب فيه بشكل ملائم."
+            },
+            {
+                q: "تساهم الوسائل التعليمية في توفير وقت وجهد كل من المعلم والمتعلم بنحو:",
+                options: ["20%", "40%", "60%", "75%"],
+                answer: 1,
+                rationale: "تساهم الوسائل التعليمية في توفير وقت وجهد كل من المعلم والمتعلم بنحو 40% وبخاصة إذا استخدمت بالطريقة الصحيحة."
+            },
+            {
+                q: "عرض المعلم لفكرة جديدة أثناء الشرح دون أن يربطها بالأفكار السابقة المطروحة يُسمى:",
+                options: ["نقص الطلاقة", "نقص الاستمرارية", "الإسهاب المقصود", "التهيئة الذهنية"],
+                answer: 1,
+                rationale: "نقص الاستمرارية هو عرض فكرة جديدة دون أن يتم ربطها بالأفكار المطروحة، بينما نقص الطلاقة هو تقديم جمل ناقصة أو أعيد صياغتها بشكل غير مناسب."
+            },
+            {
+                q: "أي من الأفعال السلوكية التالية ينتمي إلى مستوى (التقويم) في الجانب المعرفي وفق تصنيف المنهج؟",
+                options: ["يعدد – يسمي – يصف", "يحلل – يفرق – يوضح", "يصمم – يلخص – يؤلف – يقترح", "يقيم – يحكم – يبرهن – يثبت"],
+                answer: 2,
+                rationale: "في الجانب المعرفي، يشمل مستوى (التقويم) الأفعال: يصمم، يكتب موضوعاً، يصنف، يقترح، يلخص، يؤلف، يخطط، يربط."
+            },
+            {
+                q: "من قواعد مرحلة (أثناء استخدام الوسيلة التعليمية) التي تمنع تشتت الطلاب:",
+                options: ["إبقاء الوسيلة أمام التلاميذ طوال اليوم الدراسي", "عدم إبقاء الوسيلة أمام التلاميذ بعد استخدامها", "عرض أكبر عدد ممكن من الوسائل في الدرس الواحد", "البدء بالوسيلة قبل التمهيد لها"],
+                answer: 1,
+                rationale: "عدم إبقاء الوسيلة أمام التلاميذ بعد استخدامها قاعدة أساسية تجنباً لانصرافهم عن متابعة المعلم."
+            },
+            {
+                q: "أي من السلوكيات الطلابية التالية يدل على غياب الدافعية للتعلم؟",
+                options: ["تسجيل الملاحظات أثناء الحصة", "اقتراح أنشطة غير التي اقترحها المعلم", "كثرة النظر إلى الساعات أثناء الحصة", "خروج الطلاب مع المعلم بعد الحصة لتوجيه الأسئلة"],
+                answer: 2,
+                rationale: "كثرة النظر إلى الساعات واللعب أثناء الحصة وقلة المجيبين من مؤشرات غياب الدافعية لدى الطلاب."
+            },
+            {
+                q: "تتمثل الخطوات الثلاث لمرحلة (ما بعد الانتهاء من استخدام الوسيلة التعليمية) في:",
+                options: ["الإعداد، العرض، التمهيد", "التقويم، الصيانة، الحفظ", "الاختيار، التجريب، التوزيع", "التفسير، التكرار، التعزيز"],
+                answer: 1,
+                rationale: "قواعد ما بعد الانتهاء من استخدام الوسيلة ثلاث: تقويم الوسيلة، صيانة الوسيلة، وحفظ الوسيلة في مكان مناسب."
+            },
+            {
+                q: "أي مما يلي يُعد من المهارات الفرعية (المرغوبة) لمهارة وضوح الشرح والتفسير؟",
+                options: ["أسلوب (قانون – مثال – قانون)", "استخدام المفردات غير الملائمة", "نقص الطلاقة اللغوية", "غموض عبارات المعلم"],
+                answer: 0,
+                rationale: "المهارات الأربع المرغوبة هي: التفسير المتسلسل المترابط، أسلوب (قانون – مثال – قانون)، المعينات السمعية والبصرية، والإسهاب والتكرار المقصود."
+            },
+            {
+                q: "ما المقصود بالعقاب التربوي داخل حجرة الدراسة كما حدده المنهج؟",
+                options: ["العقاب البدني الخفيف", "حرمان المتعلم من المشاركة في نشاط محبب له", "طرد الطالب من المدرسة نهائياً", "خصم جميع درجات أعمال السنة"],
+                answer: 1,
+                rationale: "العقاب التربوي رادع يصحح سلوك المتعلم من خلال حرمانه من المشاركة في نشاط محبب له، ولا يُقصد به إطلاقاً العقاب البدني."
+            },
+            {
+                q: "عند صياغة هدف سلوكي، لماذا نرفض عبارة (أن يفهم الطالب معايير اختيار الوسيلة)؟",
+                options: ["لأنها تخلو من أداة مصدرية", "لأن الفعل (يفهم) عقلي داخلي غير قابل للقياس المباشر", "لأنها تركز على سلوك المعلم", "لأنها تحتوي على أكثر من فعل"],
+                answer: 1,
+                rationale: "الفعل (يفهم) يصف عملية عقلية داخلية لا يمكن ملاحظتها أو قياسها مباشرة، لذا يجب استبداله بفعل ظاهر مثل (يعدد أو يوضح)."
+            },
+            {
+                q: "مشكلة ترديد المتعلم لكلمات متكررة مثل (أنا... أنا... أنا) أو الإجابة بدون إذن تصنف ضمن:",
+                options: ["مشكلات طبيعة المراهقة والتمرد", "مشكلات نقص مهارات الاتصال والتواصل (عدم ضبط الحوار)", "معوقات استخدام الوسائل البصرية", "نقص الطلاقة لدى المعلم"],
+                answer: 1,
+                rationale: "تُصنف ضمن مشكلات نقص مهارات الاتصال والتواصل (ضعف مهارات الحوار والاستماع والتحدث) وتحديداً عدم القدرة على ضبط الحوار."
+            },
+            {
+                q: "المستوى الأعلى (القمة) في الجانب الوجداني هو:",
+                options: ["الاستجابة", "التقييم", "التنظيم القيمي", "التمييز"],
+                answer: 3,
+                rationale: "يتدرج الجانب الوجداني من القاعدة للقمة: الاستقبال ← الاستجابة ← التقييم ← التنظيم القيمي ← التمييز."
+            }
+        ];
+
+        // =========================================================================
+        // 2. INTERACTIVE ENGINE & STATE MANAGEMENT
+        // =========================================================================
+
+        let currentScenarioIdx = 0;
+        let completedScenarios = new Set();
+        let scenarioScores = {};
+
+        function switchMode(mode) {
+            ['simulator', 'objectives', 'matrix', 'exam'].forEach(m => {
+                document.getElementById(`mode-${m}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${m}`);
+                navBtn.classList.remove('active');
+                navBtn.classList.add('hover:bg-white/5');
+            });
+
+            document.getElementById(`mode-${mode}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${mode}`);
+            activeNav.classList.add('active');
+            activeNav.classList.remove('hover:bg-white/5');
+        }
+
+        // --- MODULE 1: LIVE CLASSROOM SIMULATOR ---
+        function renderScenario(idx) {
+            currentScenarioIdx = idx;
+            const sc = scenariosData[idx];
+
+            document.getElementById('sim-decision-card').classList.remove('hidden');
+            document.getElementById('sim-summary-report').classList.add('hidden');
+
+            document.getElementById('sim-skill-badge').textContent = `المهارة ${sc.id} من 7`;
+            document.getElementById('sim-skill-title').textContent = sc.skillName;
+            document.getElementById('sim-context-tag').textContent = sc.contextTag;
+            document.getElementById('board-situation-text').textContent = sc.boardText;
+            document.getElementById('board-aid-indicator').textContent = sc.aidStatus;
+            document.getElementById('sim-prompt-question').textContent = sc.question;
+
+            updateGauges(sc.metricsBefore);
+            renderStudents(sc.initialState);
+
+            const choicesContainer = document.getElementById('sim-choices-list');
+            choicesContainer.innerHTML = '';
+            sc.choices.forEach((choice, cIdx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-right p-4 rounded-xl bg-white border-2 border-slate-300 hover:border-navyDeep transition-all flex items-start gap-3 group shadow-sm";
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-navyDeep text-amberGold font-black text-xs flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emeraldTeal group-hover:text-white transition">${cIdx === 0 ? 'أ' : 'ب'}</span>
+                    <span class="text-sm sm:text-base font-bold text-slateInk leading-relaxed">${choice.text}</span>
+                `;
+                btn.onclick = () => handleScenarioChoice(cIdx);
+                choicesContainer.appendChild(btn);
+            });
+
+            document.getElementById('sim-debrief-box').classList.add('hidden');
+
+            const dotsEl = document.getElementById('scenario-dots');
+            dotsEl.innerHTML = '';
+            scenariosData.forEach((item, i) => {
+                const dot = document.createElement('button');
+                const isDone = completedScenarios.has(i);
+                const isCurrent = i === idx;
+                dot.className = `px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${
+                    isCurrent ? 'bg-amberGold text-navyDeep' : 
+                    isDone ? 'bg-emeraldTeal/30 text-emerald-200 border border-emeraldTeal/60' : 
+                    'bg-white/5 text-slate-300 hover:bg-white/15'
+                }`;
+                dot.textContent = `${i + 1}`;
+                dot.onclick = () => renderScenario(i);
+                dotsEl.appendChild(dot);
+            });
+        }
+
+        function updateGauges(metrics) {
+            document.getElementById('gauge-attention').textContent = `${metrics.att}%`;
+            document.getElementById('bar-attention').style.width = `${metrics.att}%`;
+
+            document.getElementById('gauge-motivation').textContent = `${metrics.mot}%`;
+            document.getElementById('bar-motivation').style.width = `${metrics.mot}%`;
+
+            document.getElementById('gauge-harmony').textContent = `${metrics.har}%`;
+            document.getElementById('bar-harmony').style.width = `${metrics.har}%`;
+        }
+
+        function renderStudents(states) {
+            const grid = document.getElementById('classroom-students-grid');
+            grid.innerHTML = '';
+            studentsRoster.forEach((st, i) => {
+                const state = states[i];
+                let animClass = '';
+                let badgeBg = 'bg-slate-800 text-slate-200 border-slate-600';
+                let mouthPath = 'M 16 24 Q 20 24 24 24';
+
+                if (state.mood === 'engaged') {
+                    animClass = 'anim-engaged';
+                    badgeBg = 'bg-emeraldTeal/30 text-emerald-200 border-emeraldTeal';
+                    mouthPath = 'M 15 23 Q 20 28 25 23';
+                } else if (state.mood === 'hand') {
+                    animClass = 'anim-hand';
+                    badgeBg = 'bg-amberGold/30 text-amber-200 border-amberGold';
+                    mouthPath = 'M 15 23 Q 20 28 25 23';
+                } else if (state.mood === 'whisper') {
+                    animClass = 'anim-whisper';
+                    badgeBg = 'bg-coralAlert/30 text-rose-200 border-coralAlert';
+                    mouthPath = 'M 17 24 A 2 2 0 1 0 21 24';
+                } else if (state.mood === 'bored' || state.mood === 'distracted') {
+                    badgeBg = 'bg-slate-800/90 text-slate-400 border-slate-700';
+                    mouthPath = 'M 16 26 Q 20 22 24 26';
+                }
+
+                const card = document.createElement('div');
+                card.className = `rounded-xl bg-navyStage/95 border border-white/10 p-2.5 flex flex-col items-center text-center transition-all ${animClass}`;
+                card.innerHTML = `
+                    <div class="text-[10px] font-bold px-2 py-0.5 rounded-full border mb-2 w-full truncate ${badgeBg}" title="${state.bubble}">
+                        ${state.bubble}
+                    </div>
+                    <svg class="w-11 h-11" viewBox="0 0 40 40">
+                        <circle cx="20" cy="18" r="11" fill="${st.color}" opacity="0.25" stroke="${st.color}" stroke-width="1.8"/>
+                        <circle cx="16" cy="16" r="1.4" fill="#f8fafc"/>
+                        <circle cx="24" cy="16" r="1.4" fill="#f8fafc"/>
+                        <path d="${mouthPath}" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round"/>
+                        ${state.mood === 'hand' ? '<path d="M 32 28 L 35 12" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>' : ''}
+                        <path d="M 7 37 C 7 31, 33 31, 33 37" fill="${st.color}" opacity="0.85"/>
+                    </svg>
+                    <span class="text-xs font-extrabold text-alabaster mt-1.5">${st.name}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function handleScenarioChoice(choiceIdx) {
+            const sc = scenariosData[currentScenarioIdx];
+            const choice = sc.choices[choiceIdx];
+
+            updateGauges(choice.metricsAfter);
+            renderStudents(choice.studentReactions);
+            document.getElementById('board-situation-text').textContent = choice.boardAfter;
+            document.getElementById('board-aid-indicator').textContent = choice.aidAfter;
+
+            const btns = document.getElementById('sim-choices-list').querySelectorAll('button');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === choiceIdx) {
+                    b.className = choice.isCorrect
+                        ? "w-full text-right p-4 rounded-xl bg-emeraldTeal/15 border-2 border-emeraldTeal flex items-start gap-3"
+                        : "w-full text-right p-4 rounded-xl bg-coralAlert/15 border-2 border-coralAlert flex items-start gap-3";
+                } else {
+                    b.classList.add('opacity-50');
+                }
+            });
+
+            const debriefBox = document.getElementById('sim-debrief-box');
+            const debriefIcon = document.getElementById('debrief-icon');
+            debriefBox.classList.remove('hidden');
+
+            if (choice.isCorrect) {
+                debriefBox.className = "mt-5 rounded-xl p-4 sm:p-5 border-2 border-emeraldTeal bg-emeraldTeal/10 fade-in";
+                debriefIcon.className = "w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-black text-white mt-0.5 bg-emeraldTeal";
+                debriefIcon.textContent = "✓";
+                completedScenarios.add(currentScenarioIdx);
+                scenarioScores[currentScenarioIdx] = true;
+            } else {
+                debriefBox.className = "mt-5 rounded-xl p-4 sm:p-5 border-2 border-coralAlert bg-coralAlert/10 fade-in";
+                debriefIcon.className = "w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-black text-white mt-0.5 bg-coralAlert";
+                debriefIcon.textContent = "!";
+                completedScenarios.add(currentScenarioIdx);
+                if (!scenarioScores[currentScenarioIdx]) scenarioScores[currentScenarioIdx] = false;
+            }
+
+            document.getElementById('debrief-title').textContent = choice.feedbackTitle;
+            document.getElementById('debrief-title').className = `font-extrabold text-base mb-1 ${choice.isCorrect ? 'text-emeraldTeal' : 'text-coralAlert'}`;
+            document.getElementById('debrief-explanation').textContent = choice.feedbackText;
+            document.getElementById('debrief-rule-pill').textContent = choice.rule;
+
+            const nextBtn = document.getElementById('sim-next-btn').querySelector('span');
+            nextBtn.textContent = currentScenarioIdx === scenariosData.length - 1 ? "عرض بطاقة تقييم الأداء النهائية" : "الانتقال للمهارة التالية";
+
+            updateSidebarProgress();
+        }
+
+        function updateSidebarProgress() {
+            const count = completedScenarios.size;
+            document.getElementById('sidebar-progress-text').textContent = `${count} / 7`;
+            document.getElementById('sidebar-progress-bar').style.width = `${(count / 7) * 100}%`;
+        }
+
+        function nextScenario() {
+            if (currentScenarioIdx < scenariosData.length - 1) {
+                renderScenario(currentScenarioIdx + 1);
+            } else {
+                showFinalReport();
+            }
+        }
+
+        function showFinalReport() {
+            document.getElementById('sim-decision-card').classList.add('hidden');
+            const reportEl = document.getElementById('sim-summary-report');
+            reportEl.classList.remove('hidden');
+
+            const correctCount = Object.values(scenarioScores).filter(Boolean).length;
+            const pct = Math.round((correctCount / 7) * 100);
+
+            document.getElementById('report-metrics').innerHTML = `
+                <div class="p-4 rounded-xl bg-navyDeep text-center text-white">
+                    <div class="text-xs text-slate-400">المهارات المجتازة</div>
+                    <div class="text-2xl font-black text-amberGold mt-1">${correctCount} من 7</div>
+                </div>
+                <div class="p-4 rounded-xl bg-navyDeep text-center text-white">
+                    <div class="text-xs text-slate-400">نسبة الإتقان العملي</div>
+                    <div class="text-2xl font-black text-emeraldBright mt-1">${pct}%</div>
+                </div>
+                <div class="p-4 rounded-xl bg-navyDeep text-center text-white">
+                    <div class="text-xs text-slate-400">التصنيف التربوي</div>
+                    <div class="text-lg font-extrabold text-alabaster mt-1">${pct >= 85 ? 'أداء تدريسي متميز' : 'أداء جيد يحتاج مراجعة'}</div>
+                </div>
+            `;
+
+            document.getElementById('report-verdict').innerHTML = `
+                <strong>خلاصة التقييم الأكاديمي:</strong> لقد طبقت عملياً مهارات التهيئة الذهنية، تنويع المثيرات، التوظيف السليم للوسائل التعليمية، إثارة الدافعية الداخلية، وضوح الشرح (قانون – مثال – قانون)، التعزيز الفوري، وإدارة المواقف الصفية.
+            `;
+        }
+
+        function resetSimulator() {
+            completedScenarios.clear();
+            scenarioScores = {};
+            updateSidebarProgress();
+            renderScenario(0);
+        }
+
+        // --- MODULE 2: OBJECTIVES BUILDER & PYRAMID ---
+        function updateObjectivePreview() {
+            const verbSel = document.getElementById('obj-verb-select');
+            const subjSel = document.getElementById('obj-subject-select');
+            const contentVal = document.getElementById('obj-content-select').value;
+            const stdVal = document.getElementById('obj-standard-select').value;
+
+            const verbOpt = verbSel.options[verbSel.selectedIndex];
+            const subjOpt = subjSel.options[subjSel.selectedIndex];
+
+            document.getElementById('slot-verb').textContent = verbSel.value;
+            document.getElementById('slot-subject').textContent = subjSel.value;
+            document.getElementById('slot-content').textContent = contentVal;
+            document.getElementById('slot-standard').textContent = stdVal.replace('.', '');
+
+            const sentence = `أن ${verbSel.value} ${subjSel.value} ${contentVal} ${stdVal}`;
+            document.getElementById('diag-sentence').textContent = sentence;
+
+            const box = document.getElementById('objective-diagnostic-box');
+            const badge = document.getElementById('diag-status-badge');
+            const fb = document.getElementById('diag-feedback');
+
+            const isVerbValid = verbOpt.dataset.valid === "true";
+            const isSubjValid = subjOpt.dataset.valid === "true";
+
+            if (isVerbValid && isSubjValid) {
+                box.className = "mt-4 p-4 rounded-xl bg-emeraldTeal/15 border-2 border-emeraldTeal";
+                badge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded bg-emeraldTeal text-white";
+                badge.textContent = "صياغة سلوكية صحيحة 100%";
+                fb.textContent = "استوفى الهدف جميع الأركان الخمسة: أداة مصدرية + فعل مضارع قابل للقياس + الطالب + الأداء المطلوب + مستوى الأداء.";
+            } else {
+                box.className = "mt-4 p-4 rounded-xl bg-coralAlert/15 border-2 border-coralAlert";
+                badge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded bg-coralAlert text-white";
+                badge.textContent = "تنبيه: خطأ في الصياغة السلوكية";
+                fb.textContent = !isVerbValid ? verbOpt.dataset.reason : subjOpt.dataset.reason;
+            }
+        }
+
+        function renderDomainPyramid(domainKey) {
+            ['cognitive', 'psychomotor', 'affective'].forEach(k => {
+                const btn = document.getElementById(`dom-btn-${k}`);
+                if (k === domainKey) {
+                    btn.className = "px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emeraldTeal text-white border border-amberGold";
+                } else {
+                    btn.className = "px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-navyDeep text-slate-300 border border-white/15 hover:border-amberGold";
+                }
+            });
+
+            const domain = domainsData[domainKey];
+            const container = document.getElementById('pyramid-container');
+            container.innerHTML = '';
+
+            const total = domain.levels.length;
+            domain.levels.forEach((lvl, idx) => {
+                const widthPct = 100 - (idx * 6);
+                const tier = document.createElement('button');
+                tier.style.width = `${widthPct}%`;
+                tier.className = `pyramid-tier mx-auto p-3 rounded-xl bg-navyStage border border-white/15 text-right flex items-center justify-between gap-2 ${idx === 0 ? 'selected' : ''}`;
+                tier.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-md bg-amberGold/20 text-amberGold font-black text-xs flex items-center justify-center shrink-0">${lvl.rank}</span>
+                        <span class="font-extrabold text-sm text-alabaster">${lvl.name}</span>
+                    </div>
+                    <span class="text-[11px] text-slate-300 truncate max-w-[55%]">${lvl.verbs.slice(0, 3).join(' • ')}</span>
+                `;
+                tier.onclick = () => {
+                    container.querySelectorAll('.pyramid-tier').forEach(t => t.classList.remove('selected'));
+                    tier.classList.add('selected');
+                    inspectTier(domain.title, lvl, total);
+                };
+                container.appendChild(tier);
+            });
+
+            inspectTier(domain.title, domain.levels[0], total);
+        }
+
+        function inspectTier(domainTitle, lvl, total) {
+            const posLabel = lvl.rank === 1 ? "(القاعدة)" : lvl.rank === total ? "(القمة)" : "";
+            document.getElementById('tier-rank-badge').textContent = `المستوى ${lvl.rank} ${posLabel}`;
+            document.getElementById('tier-domain-label').textContent = domainTitle;
+            document.getElementById('tier-name').textContent = `مستوى ${lvl.name}`;
+            document.getElementById('tier-desc').textContent = lvl.desc;
+            document.getElementById('tier-sample-goal').textContent = lvl.sample;
+
+            const chips = document.getElementById('tier-verbs-chips');
+            chips.innerHTML = lvl.verbs.map(v => `<span class="px-2.5 py-1 rounded-lg bg-navyDeep text-amberGold text-xs font-extrabold">${v}</span>`).join('');
+        }
+
+        // --- MODULE 3: MOTIVATION RADAR & QUICK REFERENCE ---
+        let radarIdx = 0;
+        let radarScore = 0;
+
+        function renderRadarCard() {
+            const item = radarBehaviors[radarIdx];
+            document.getElementById('radar-index').textContent = radarIdx + 1;
+            document.getElementById('radar-behavior-text').textContent = `"${item.text}"`;
+            document.getElementById('radar-feedback').classList.add('hidden');
+        }
+
+        function classifyBehavior(userSaysMotivated) {
+            const item = radarBehaviors[radarIdx];
+            const fb = document.getElementById('radar-feedback');
+            fb.classList.remove('hidden');
+
+            if (userSaysMotivated === item.motivated) {
+                radarScore++;
+                document.getElementById('radar-score').textContent = `${radarScore} / 10`;
+                fb.className = "mt-3.5 text-xs sm:text-sm font-bold p-3 rounded-lg bg-emeraldTeal/20 text-emeraldTeal border border-emeraldTeal";
+                fb.textContent = `✔ إجابة صحيحة! ${item.reason}`;
+            } else {
+                fb.className = "mt-3.5 text-xs sm:text-sm font-bold p-3 rounded-lg bg-coralAlert/20 text-coralAlert border border-coralAlert";
+                fb.textContent = `✘ راجع المؤشر: ${item.reason}`;
+            }
+
+            setTimeout(() => {
+                radarIdx = (radarIdx + 1) % radarBehaviors.length;
+                if (radarIdx === 0) radarScore = 0;
+                document.getElementById('radar-score').textContent = `${radarScore} / 10`;
+                renderRadarCard();
+            }, 1800);
+        }
+
+        function showMatrixTab(tabKey) {
+            ['prep', 'aids', 'clarity', 'reinforcement', 'management'].forEach(k => {
+                const btn = document.getElementById(`mtab-${k}`);
+                if (k === tabKey) {
+                    btn.className = "px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-navyDeep text-amberGold";
+                } else {
+                    btn.className = "px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-200 text-navyDeep hover:bg-slate-300";
+                }
+            });
+            document.getElementById('matrix-tab-content').innerHTML = matrixTabsData[tabKey];
+        }
+
+        // --- MODULE 4: EXAM CHALLENGE ---
+        let examIdx = 0;
+        let examScore = 0;
+
+        function renderExamQuestion() {
+            const qObj = examQuestions[examIdx];
+            document.getElementById('exam-counter').textContent = `السؤال ${examIdx + 1} / ${examQuestions.length}`;
+            document.getElementById('exam-q-text').textContent = qObj.q;
+            document.getElementById('exam-rationale').classList.add('hidden');
+            document.getElementById('exam-next-btn').classList.add('hidden');
+
+            const optsEl = document.getElementById('exam-options');
+            optsEl.innerHTML = '';
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-right p-3.5 rounded-xl bg-white border-2 border-slate-300 hover:border-navyDeep font-bold text-xs sm:text-sm text-slateInk transition";
+                btn.textContent = opt;
+                btn.onclick = () => checkExamAnswer(idx);
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function checkExamAnswer(selectedIdx) {
+            const qObj = examQuestions[examIdx];
+            const btns = document.getElementById('exam-options').querySelectorAll('button');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === qObj.answer) {
+                    b.className = "w-full text-right p-3.5 rounded-xl bg-emeraldTeal/20 border-2 border-emeraldTeal font-extrabold text-xs sm:text-sm text-navyDeep";
+                } else if (i === selectedIdx) {
+                    b.className = "w-full text-right p-3.5 rounded-xl bg-coralAlert/20 border-2 border-coralAlert font-bold text-xs sm:text-sm text-navyDeep";
+                } else {
+                    b.classList.add('opacity-55');
+                }
+            });
+
+            const rat = document.getElementById('exam-rationale');
+            rat.classList.remove('hidden');
+            if (selectedIdx === qObj.answer) {
+                examScore++;
+                document.getElementById('exam-score-pill').textContent = `الدرجة: ${examScore}`;
+                rat.className = "mt-4 p-4 rounded-xl text-xs sm:text-sm leading-relaxed border-2 border-emeraldTeal bg-emeraldTeal/10 text-slateInk font-semibold";
+                rat.innerHTML = `<strong class="text-emeraldTeal">إجابة صحيحة:</strong> ${qObj.rationale}`;
+            } else {
+                rat.className = "mt-4 p-4 rounded-xl text-xs sm:text-sm leading-relaxed border-2 border-coralAlert bg-coralAlert/10 text-slateInk font-semibold";
+                rat.innerHTML = `<strong class="text-coralAlert">توضيح الإجابة الصحيحة:</strong> ${qObj.rationale}`;
+            }
+
+            const nextBtn = document.getElementById('exam-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = examIdx === examQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+        }
+
+        function nextExamQuestion() {
+            if (examIdx < examQuestions.length - 1) {
+                examIdx++;
+                renderExamQuestion();
+            } else {
+                document.getElementById('exam-question-area').classList.add('hidden');
+                const finalBox = document.getElementById('exam-final-box');
+                finalBox.classList.remove('hidden');
+                const pct = Math.round((examScore / examQuestions.length) * 100);
+                document.getElementById('exam-final-summary').textContent = `حصلت على ${examScore} من ${examQuestions.length} (${pct}%)`;
+                document.getElementById('exam-final-note').textContent = pct >= 85
+                    ? "مستوى ممتاز! أنت جاهز تماماً لخوض الامتحان بثقة عالية."
+                    : "نتيجة جيدة، يُنصح بمراجعة مصفوفة المقارنات وإعادة المحاولة لرفع الدرجة.";
+            }
+        }
+
+        function restartExam() {
+            examIdx = 0;
+            examScore = 0;
+            document.getElementById('exam-score-pill').textContent = "الدرجة: 0";
+            document.getElementById('exam-question-area').classList.remove('hidden');
+            document.getElementById('exam-final-box').classList.add('hidden');
+            renderExamQuestion();
+        }
+
+        // Initialize Studio on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderScenario(0);
+            updateObjectivePreview();
+            renderDomainPyramid('cognitive');
+            renderRadarCard();
+            showMatrixTab('prep');
+            renderExamQuestion();
+        });
+    </script>
+</body>
+</html>
